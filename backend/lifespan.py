@@ -22,13 +22,9 @@ async def keiser_lifespan(app: FastAPI):
     redis_conn = RedisAdapter()
     app.state.kv_store = redis_conn
     app.state.session_manager = SessionManager(redis_conn)
-    # app.state.mailer = TransactionalMailerService(
-    #     mailer=TransactionalMailerType.MANDRILL
-    # )
 
     yield
     
-    # await redis_conn
     await redis_conn.flush()
     await redis_conn.close()
     await Tortoise.close_connections()
