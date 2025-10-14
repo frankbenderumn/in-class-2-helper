@@ -38,10 +38,6 @@ class CSRFToken:
     def verifty_csrf():
         pass
 
-import json
-import uuid
-from datetime import datetime, timezone
-
 class Session:
     def __init__(self, sid: str, data: dict):
         self.id = sid
