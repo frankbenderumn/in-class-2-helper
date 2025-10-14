@@ -6,6 +6,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from tortoise import Tortoise
 from backend.redis import RedisAdapter
+from backend.session import SessionManager
 
 @asynccontextmanager
 async def keiser_lifespan(app: FastAPI):
@@ -20,7 +21,7 @@ async def keiser_lifespan(app: FastAPI):
     
     redis_conn = RedisAdapter()
     app.state.kv_store = redis_conn
-    # app.state.session_manager = SessionManager(kv)
+    app.state.session_manager = SessionManager(kv)
     # app.state.mailer = TransactionalMailerService(
     #     mailer=TransactionalMailerType.MANDRILL
     # )
